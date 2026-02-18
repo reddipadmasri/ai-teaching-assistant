@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScholarAI Teaching Assistant</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root {
+  --primary: #3b82f6;
+  --bg-main: #f0f4f9;
+  --bg-sidebar: #eef2f8;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --white: #ffffff;
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: #dbeafe; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: var(--text-main); }
+
+.app-container { width: 95vw; height: 90vh; background: var(--bg-main); border-radius: 24px; display: flex; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+
+/* Sidebar */
+.sidebar { width: 260px; background: var(--bg-sidebar); padding: 32px 20px; display: flex; flex-direction: column; border-right: 1px solid rgba(0,0,0,0.05); }
+.logo { font-weight: 800; font-size: 20px; display: flex; align-items: center; gap: 10px; color: var(--primary); margin-bottom: 40px; }
+.logo-icon { width: 32px; height: 32px; background: var(--primary); border-radius: 8px; }
+.nav-label { font-size: 10px; font-weight: 700; color: #94a3b8; letter-spacing: 1px; margin-bottom: 12px; }
+.nav-item { display: flex; align-items: center; padding: 12px 16px; text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 500; border-radius: 12px; margin-bottom: 4px; transition: 0.2s; }
+.nav-item.active { background: var(--primary); color: white; }
+.sidebar-bottom { margin-top: auto; }
+.pro-card { background: rgba(59, 130, 246, 0.1); padding: 20px; border-radius: var(--radius); margin-top: 20px; }
+.pro-badge { font-size: 10px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+.pro-card p { font-size: 12px; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px; }
+.upgrade-btn { width: 100%; padding: 10px; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+
+/* Main Content */
+.main-content { flex: 1; display: flex; flex-direction: column; padding: 24px 40px; overflow-y: auto; }
+.top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.header-info h1 { font-size: 22px; font-weight: 800; }
+.header-info p { font-size: 13px; color: var(--text-muted); }
+.header-actions { display: flex; align-items: center; gap: 16px; }
+.user-avatars { display: flex; align-items: center; gap: -8px; }
+.avatar-ai { width: 32px; height: 32px; background: #4ade80; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: white; border: 2px solid white; }
+.avatar-user { width: 32px; height: 32px; border-radius: 50%; border: 2px solid white; margin-left: -10px; }
+.end-session { padding: 8px 16px; border-radius: 20px; border: 1px solid #e2e8f0; background: white; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* Grid Layout */
+.content-grid { display: grid; grid-template-columns: 1fr 320px; gap: 30px; flex: 1; }
+
+/* Chat */
+.welcome-card { background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%); padding: 30px; border-radius: 24px; margin-bottom: 30px; position: relative; }
+.status-badge { background: white; padding: 4px 12px; border-radius: 12px; font-size: 11px; color: var(--primary); font-weight: 700; }
+.welcome-card h2 { margin: 15px 0 10px; font-size: 28px; }
+.highlight { color: var(--primary); font-weight: 600; text-decoration: underline; }
+
+.input-area { margin-top: auto; }
+.input-container { background: white; padding: 8px 12px; border-radius: 40px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+.input-container input { flex: 1; border: none; outline: none; padding: 10px; font-size: 14px; }
+.send-btn { width: 40px; height: 40px; background: var(--primary); color: white; border: none; border-radius: 50%; cursor: pointer; font-size: 18px; }
+
+/* Quick actions */
+.quick-actions { display: flex; justify-content: center; gap: 20px; margin-top: 15px; }
+.quick-actions button { background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app-container">
+  <aside class="sidebar">
+    <div class="logo"><div class="logo-icon"></div>ScholarAI</div>
+    <nav class="nav-group">
+      <p class="nav-label">MAIN MENU</p>
+      <a href="#" class="nav-item active">Ask AI</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div class="header-info">
+        <h1>AI Teaching Assistant</h1>
+        <p>Active Session: Advanced Thermodynamics • Week 4</p>
+      </div>
+    </header>
+
+    <div class="content-grid">
+      <section class="chat-section">
+        <div class="welcome-card">
+          <span class="status-badge">Session Live</span>
+          <h2>Welcome, Alex</h2>
+          <p>Ask me anything about your lesson.</p>
+        </div>
+
+        <div class="input-area">
+          <div class="input-container">
